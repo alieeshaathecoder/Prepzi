@@ -2,6 +2,7 @@ import bcrypt from "bcrypt"
 
 import User from "../models/user.model.js"
 
+// Register
 async function register(req,res,next) {
     try {
         const {
@@ -48,6 +49,50 @@ async function register(req,res,next) {
     }
 }
 
+// Login
+async function login(req,res,next) {
+    try {
+        const {
+            email,
+            password
+        } = req.body
+
+        if(!email || !password){
+            const error = new Error("All fields are required")
+            error.statusCode = 400
+            throw error
+        }
+
+        const user = await User.findOne({email})
+        if(!user){
+            const error = new Error("Invalid Email or Password")
+            error.statusCode = 401
+            throw error
+        }
+
+        // Password matching
+        const isMatched = await bcrypt.compare(password,user.password)
+        if(!isMatched){
+            const error = new Error("Invalid Email or Password")
+            error.statusCode = 401
+            throw error
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Login successfully",
+            user: {
+                id: user._id,
+                fullName: user.fullName,
+                email: user.email
+            }
+        })
+    } catch (error) {
+        next(error)
+    }
+}
+
 export {
-    register
+    register,
+    login
 }

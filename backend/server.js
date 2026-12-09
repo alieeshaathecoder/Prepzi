@@ -1,6 +1,6 @@
-import dns from "node:dns"
+// import dns from "node:dns"
 
-dns.setServers(["8.8.8.8", "8.8.4.4"])
+// dns.setServers(["8.8.8.8", "8.8.4.4"])
 
 import app from "./app.js"
 import connectMongoDB from "./db/connection.js"
