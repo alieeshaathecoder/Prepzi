@@ -1,0 +1,29 @@
+:root {
+  /* Backgrounds */
+  --page-bg: #16151a;          
+  --card-bg: #1d1c23;          
+  --input-bg: #201f26;         
+
+  /* Borders */
+  --card-border: #2b2a33;    
+  --input-border: #33323c;    
+
+  /* Text */
+  --text-primary: #f2f1f5;     
+  --text-label: #e4e2ec;    
+  --text-muted: #a9a7b8;       
+  --text-badge: #c9c6d6;       
+
+  /* Brand and actions */
+  --primary: #8b7bff;          
+  --on-primary: #16151a;       
+  --link: #b4a9ff;             
+  --link-hover: #f2f1f5;       
+
+  /* Logo */
+  --logo-light-bg: #f2f1f5;   
+
+  /* Fonts */
+  --font-heading: 'Bricolage Grotesque', Inter, sans-serif;
+  --font-body: Inter, sans-serif;
+}
