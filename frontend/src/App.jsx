@@ -1,8 +1,14 @@
 import "./App.css";
+import {BrowserRouter, Routes, Route} from "react-router-dom"
+import Signup from "./pages/Signup";
 
 function App() {
   return (
-    <><h1>hehehehehehehe</h1> </>
+    <BrowserRouter>
+        <Routes>
+          <Route path="/signup" element={<Signup/>}></Route>
+        </Routes>
+    </BrowserRouter>
   )
 }
 

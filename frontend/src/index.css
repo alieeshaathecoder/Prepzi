@@ -27,3 +27,14 @@
   --font-heading: 'Bricolage Grotesque', Inter, sans-serif;
   --font-body: Inter, sans-serif;
 }
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+}
