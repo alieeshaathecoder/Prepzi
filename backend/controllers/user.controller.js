@@ -1,4 +1,5 @@
 import bcrypt from "bcrypt"
+import jwt from "jsonwebtoken"
 
 import User from "../models/user.model.js"
 
@@ -77,6 +78,20 @@ async function login(req,res,next) {
             error.statusCode = 401
             throw error
         }
+
+        const token = jwt.sign({
+            id: user._id,
+            email: user.email
+            },process.env.JWT_SECRET,
+            {expiresIn: "1d"}
+        )
+
+        res.cookie("token",token,{
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000
+        })
 
         return res.status(200).json({
             success: true,
