@@ -1,7 +1,9 @@
 import bcrypt from "bcrypt"
+import jwt from "jsonwebtoken"
 
 import User from "../models/user.model.js"
 
+// Register
 async function register(req,res,next) {
     try {
         const {
@@ -48,6 +50,64 @@ async function register(req,res,next) {
     }
 }
 
+// Login
+async function login(req,res,next) {
+    try {
+        const {
+            email,
+            password
+        } = req.body
+
+        if(!email || !password){
+            const error = new Error("All fields are required")
+            error.statusCode = 400
+            throw error
+        }
+
+        const user = await User.findOne({email})
+        if(!user){
+            const error = new Error("Invalid Email or Password")
+            error.statusCode = 401
+            throw error
+        }
+
+        // Password matching
+        const isMatched = await bcrypt.compare(password,user.password)
+        if(!isMatched){
+            const error = new Error("Invalid Email or Password")
+            error.statusCode = 401
+            throw error
+        }
+
+        const token = jwt.sign({
+            id: user._id,
+            email: user.email
+            },process.env.JWT_SECRET,
+            {expiresIn: "1d"}
+        )
+
+        res.cookie("token",token,{
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 24 * 60 * 60 * 1000
+        })
+
+        return res.status(200).json({
+            success: true,
+            message: "Login successfully",
+            user: {
+                id: user._id,
+                fullName: user.fullName,
+                email: user.email
+            }
+        })
+    } catch (error) {
+        next(error)
+    }
+}
+
 export {
-    register
+    register,
+    login
 }
