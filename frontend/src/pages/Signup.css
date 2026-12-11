@@ -38,11 +38,11 @@
 
 .signup-form h1 {
   font-family: var(--font-heading);
-  font-size: 40px;
+  font-size: 43px;
   font-weight: 900;
-  color: var(--text-primary);
+  color: var(--primary);
   margin-bottom: 24px;
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 .signup-form h2 {
@@ -75,7 +75,7 @@
 .form-body form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .form-body input {
@@ -89,7 +89,9 @@
   font-family: var(--font-body);
   font-size: 15px;
   outline: none;
-  transition: border 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .form-body input::placeholder {
@@ -114,12 +116,37 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .form-body form button:hover {
   background-color: var(--input-border);
   transform: translateY(-1px);
+}
+
+/* Switch between Login and Signup */
+.auth-switch {
+  margin-top: 22px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Sign up / Log in Link */
+.auth-switch span {
+  color: var(--link);
+  font-weight: 600;
+  margin-left: 4px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.auth-switch span:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
 }
 
 /* Responsive Design */
