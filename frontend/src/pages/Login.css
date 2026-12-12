@@ -1,4 +1,3 @@
-
 .login-page {
   min-height: 100vh;
   width: 100%;
@@ -12,15 +11,17 @@
   font-family: var(--font-body);
 }
 
-#home-page-btn {
+.home-page {
   position: absolute;
-  top: 24px;
-  left: 28px;
-  background: transparent;
-  border: none;
+  top: 20px;
+  left: 18px; 
   color: var(--link);
   font-size: 12px;
   cursor: pointer;
+}
+
+.home-page:hover {
+  color: var(--link-hover);
 }
 
 .login-form {
@@ -115,7 +116,6 @@
 }
 
 
-/* Switch between Login and Signup */
 .auth-switch {
   margin-top: 20px;
   text-align: center;
@@ -124,7 +124,6 @@
   color: var(--text-muted);
 }
 
-/* Sign up / Log in Link */
 .auth-switch span {
   color: var(--link);
   font-weight: 600;

@@ -43,8 +43,10 @@ const Login = () => {
 
   return (
     <div className="login-page">
-      <button id="home-page-btn">Back to Home</button>
-
+      <span className="home-page" onClick={() => navigate("/")}>
+        Back to home
+      </span>
+      
       <div className="login-form">
         <h1>Prepzi</h1>
 

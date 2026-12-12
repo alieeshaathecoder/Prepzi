@@ -48,7 +48,7 @@ const Signup = () => {
 
   return (
     <div className="signup-page">
-      <button id="home-page-btn">Back to Home</button>
+      <span className="home-page" onClick={() => navigate("/")}>Back to home</span>
 
       <div className="signup-form">
         <h1>Prepzi</h1>
