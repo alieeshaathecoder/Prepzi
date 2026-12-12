@@ -107,7 +107,48 @@ async function login(req,res,next) {
     }
 }
 
+// Logout
+function logout(req,res,next){
+    try {
+        res.clearCookie("token",{
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax"
+        })
+
+        return res.status(200).json({
+            success: true,
+            message: "Logout successfully"
+        })
+    } catch (error) {
+        next(error)
+    }
+}
+
+// Profile
+async function profile(req,res,next) {
+    try {
+        const user = await User
+        .findById(req.user.id)
+        .select("-password")
+
+        if(!user){
+            const error = new Error("User not found")
+            error.statusCode = 404
+            throw error
+        }
+
+        return res.status(200).json({
+            user
+        })
+    } catch (error) {
+        next(error)
+    }
+}
+
 export {
     register,
-    login
+    login,
+    logout,
+    profile
 }
