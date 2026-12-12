@@ -1,7 +1,11 @@
 import "./Signup.css";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Signup = () => {
+
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -44,7 +48,7 @@ const Signup = () => {
 
   return (
     <div className="signup-page">
-      <button id="home-page-btn">Back to Home</button>
+      <span className="home-page" onClick={() => navigate("/")}>Back to home</span>
 
       <div className="signup-form">
         <h1>Prepzi</h1>
@@ -88,9 +92,15 @@ const Signup = () => {
             <button type="submit">Create Account</button>
           </form>
         </div>
+        
+        <div className="auth-switch">
+          Already have an account?
+          <span onClick={() => navigate("/login")}> Log in</span>
+        </div>
       </div>
     </div>
-  );
-};
+  )
+}
+
 
 export default Signup;
